@@ -93,8 +93,8 @@ tasks.jpackage {
     finalizedBy("copyAssetsToAppImage")
 }
 
-// copies data/ next to the directory that -Duser.dir points to
 tasks.register<Copy>("copyAssetsToAppImage") {
+    description = "Copies data/ next to the directory that -Duser.dir points to"
     val destinationPath = if (OperatingSystem.current().isMacOsX) {
         layout.buildDirectory.dir("dist/$packageAppName.app/Contents/Resources")
     } else {
@@ -107,6 +107,7 @@ tasks.register<Copy>("copyAssetsToAppImage") {
 }
 
 tasks.register<Zip>("zipAppImage") {
+    description = "Creates build/dist/openrndr-application-X.Y.Z.zip with a stand-alone app image for the current platform"
     group = "distribution"
 
     dependsOn("jpackage")

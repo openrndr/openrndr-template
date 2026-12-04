@@ -1,6 +1,6 @@
 [versions]
 jvmTarget = "25"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinApi = "2.4"
 kotlinLanguage = "2.4"
 
